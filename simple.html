@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Income Tax Calculator FY 2025-26</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+    }
+
+    .fy-badge {
+      background: #e2b714;
+      color: #1a1a2e;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      vertical-align: middle;
+      margin-left: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+
+    .card-header-custom {
+      background: white;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 20px 24px 16px;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .card-header-custom h5 {
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .card-header-custom p {
+      color: #64748b;
+      font-size: 0.82rem;
+      margin: 4px 0 0;
+    }
+
+    .form-label {
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .form-control, .form-select {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+    }
+
+    .input-group-text {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      color: #64748b;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .input-group .form-control {
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .regime-toggle {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .regime-toggle input[type="radio"] {
+      display: none;
+    }
+
+    .regime-toggle label {
+      flex: 1;
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #64748b;
+      transition: all 0.2s;
+      margin: 0;
+    }
+
+    .regime-toggle input[type="radio"]:checked + label {
+      background: white;
+      color: #6366f1;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      font-weight: 600;
+    }
+
+    .btn-calculate {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 32px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-calculate:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-calculate:active {
+      transform: translateY(0);
+    }
+
+    /* Result Cards */
+    .result-card {
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: none;
+    }
+
+    .result-card.taxable {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-left: 4px solid #3b82f6;
+    }
+
+    .result-card.annual-tax {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-left: 4px solid #f59e0b;
+    }
+
+    .result-card.monthly-tax {
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+      border-left: 4px solid #ec4899;
+    }
+
+    .result-card.monthly-income {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      border-left: 4px solid #10b981;
+    }
+
+    .result-card .label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .result-card .value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.2;
+    }
+
+    .result-card .sub {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .results-section {
+      display: none;
+    }
+
+    .results-section.visible {
+      display: block;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .breakdown-table th {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      background: #f8fafc;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 10px 14px;
+    }
+
+    .breakdown-table td {
+      font-size: 0.875rem;
+      color: #374151;
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .breakdown-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .breakdown-table .highlight-row td {
+      font-weight: 600;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+
+    .disclaimer {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    body {
+      padding-bottom: 56px;
+    }
+
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+      color: #94a3b8;
+      font-size: 0.75rem;
+      padding: 10px 0;
+      text-align: center;
+      z-index: 1000;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .sticky-footer a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .sticky-footer a:hover {
+      color: #a5b4fc;
+    }
+
+    .error-msg {
+      font-size: 0.8rem;
+      color: #ef4444;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .form-control.is-invalid {
+      border-color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark" style="background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); padding: 0 0; height: 60px;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 py-2" href="#">
+        <!-- <span style="font-size:1.25rem;">🧮</span> -->
+        <span style="font-weight:700; font-size:24px; letter-spacing:-0.3px;">Income Tax Calculator</span>
+        <!-- <span class="fy-badge">FY 2025-26</span> -->
+      </a>
+      <span style="color:#94a3b8; font: size 15px;">New &amp; Old Regime</span>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="row g-4 justify-content-center">
+
+      <!-- Input Card -->
+      <div class="col-lg-5 col-md-6">
+        <div class="card">
+          <div class="card-header-custom">
+            <h5>Your Salary Details</h5>
+            <p>Enter your gross income excluding EPF component</p>
+          </div>
+          <div class="card-body p-4">
+
+            <!-- Gross Income -->
+            <div class="mb-3">
+              <label class="form-label">Gross Annual Income (excl. EPF)</label>
+              <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" id="grossIncome" class="form-control" placeholder="e.g. 1200000" min="0" step="1">
+              </div>
+              <div class="error-msg" id="grossIncome-error">Please enter a valid gross income.</div>
+            </div>
+
+            <!-- Employee PF -->
+            <div class="mb-3">
+              <label class="form-label d-flex justify-content-between align-items-center">
+                <span>Employee PF (Annual)</span>
+                <span class="text-muted" style="font-size:0.75rem; font-weight:400;">Auto: 12% of Basic · Editable</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" id="employeePf" class="form-control" placeholder="Auto-calculated" min="0" step="1">
+              </div>
+              <div style="font-size:0.75rem; color:#64748b; margin-top:4px;">
+                Basic = 40% of gross · PF = 12% of basic. Override if your payslip shows a different value.
+              </div>
+            </div>
+
+            <!-- Tax Regime -->
+            <div class="mb-4">
+              <label class="form-label d-block mb-2">Tax Regime</label>
+              <div class="regime-toggle">
+                <input type="radio" name="regime" id="newRegime" value="new" checked>
+                <label for="newRegime">New Regime</label>
+                <input type="radio" name="regime" id="oldRegime" value="old">
+                <label for="oldRegime">Old Regime</label>
+              </div>
+            </div>
+
+            <!-- Old Regime Deductions -->
+            <div id="oldRegimeFields" style="display:none;">
+              <hr class="my-3">
+              <p class="form-label mb-3" style="color:#6366f1; font-weight:600;">Old Regime Deductions</p>
+
+              <div class="mb-3">
+                <label class="form-label">Section 80C (max ₹1,50,000)</label>
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+                  <input type="number" id="sec80C" class="form-control" placeholder="e.g. 150000" min="0" max="150000">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Section 80D (Health Insurance)</label>
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+                  <input type="number" id="sec80D" class="form-control" placeholder="e.g. 25000" min="0">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Annual Rent Paid</label>
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+                  <input type="number" id="rentPaid" class="form-control" placeholder="e.g. 240000" min="0">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">City Type</label>
+                <select id="cityType" class="form-select">
+                  <option value="metro">Metro City (Mumbai, Delhi, Kolkata, Chennai)</option>
+                  <option value="non-metro">Non-Metro City</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-calculate w-100 text-white mt-2" onclick="calculate()">
+              Calculate Tax
+            </button>
+
+          </div>
+        </div>
+
+        <p class="disclaimer text-center mt-3">
+          Estimates based on FY 2025-26 tax rules (Budget 2025). Consult a tax professional for exact figures.
+        </p>
+      </div>
+
+      <!-- Results -->
+      <div class="col-lg-7 col-md-6">
+        <div class="results-section" id="resultsSection">
+
+          <!-- Summary Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <div class="result-card taxable">
+                <div class="label">Taxable Income</div>
+                <div class="value" id="res-taxable">₹0</div>
+                <div class="sub">After standard deduction</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="result-card annual-tax">
+                <div class="label">Annual Income Tax</div>
+                <div class="value" id="res-annual-tax">₹0</div>
+                <div class="sub">Incl. surcharge &amp; cess</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="result-card monthly-tax">
+                <div class="label">Monthly Income Tax</div>
+                <div class="value" id="res-monthly-tax">₹0</div>
+                <div class="sub">Annual tax ÷ 12</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="result-card monthly-income">
+                <div class="label">Monthly Take-Home</div>
+                <div class="value" id="res-monthly-income">₹0</div>
+                <div class="sub">After tax deduction</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Breakdown Table -->
+          <div class="card">
+            <div class="card-header-custom">
+              <h5 id="breakdownTitle">Tax Breakdown — New Regime</h5>
+            </div>
+            <div class="card-body p-0">
+              <table class="table breakdown-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th class="text-end">Annual (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="breakdownBody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Empty state -->
+        <div id="emptyState" class="text-center py-5 mt-4">
+          <img src="images/undraw_calculator_os9t.svg" alt="Tax Calculator" style="width:500px; max-width:80%; opacity:0.92; margin-bottom:20px;">
+          <p class="mt-2 text-muted" style="font-size:0.95rem;">Enter your gross income and click <strong>Calculate Tax</strong> to see results.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      computeNewRegimeTax,
+      computeOldRegimeTax,
+      autoPopulateSalary,
+      TAX_CONSTANTS
+    } from './js/tax-engine.js';
+
+    // Regime toggle
+    document.querySelectorAll('input[name="regime"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('oldRegimeFields').style.display =
+          radio.value === 'old' && radio.checked ? 'block' : 'none';
+      });
+    });
+
+    // Auto-populate EPF when gross income changes
+    document.getElementById('grossIncome').addEventListener('input', function () {
+      const gross = parseFloat(this.value);
+      const pfField = document.getElementById('employeePf');
+      if (gross > 0) {
+        const basic = gross * TAX_CONSTANTS.DEFAULT_BASIC_PERCENT;
+        const defaultPf = Math.round(basic * TAX_CONSTANTS.EPF_RATE);
+        pfField.value = defaultPf;
+        pfField.placeholder = defaultPf.toLocaleString('en-IN');
+      } else {
+        pfField.value = '';
+        pfField.placeholder = 'Auto-calculated';
+      }
+    });
+
+    function fmt(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+
+    function addRow(tbody, label, value, highlight = false) {
+      const tr = document.createElement('tr');
+      if (highlight) tr.classList.add('highlight-row');
+      tr.innerHTML = `<td>${label}</td><td class="text-end">${fmt(value)}</td>`;
+      tbody.appendChild(tr);
+    }
+
+    window.calculate = function () {
+      const grossInput = document.getElementById('grossIncome');
+      const gross = parseFloat(grossInput.value);
+      const errEl = document.getElementById('grossIncome-error');
+
+      // Validate
+      if (!gross || gross <= 0) {
+        grossInput.classList.add('is-invalid');
+        errEl.classList.add('visible');
+        return;
+      }
+      grossInput.classList.remove('is-invalid');
+      errEl.classList.remove('visible');
+
+      const regime = document.querySelector('input[name="regime"]:checked').value;
+
+      // Build salary input from gross (auto-populate basic, HRA, special)
+      const { basicSalary, hra, specialAllowance } = autoPopulateSalary(gross);
+
+      // Use user-entered PF if provided, else default to 12% of basic
+      const pfRaw = document.getElementById('employeePf').value;
+      const employeePf = pfRaw !== '' ? parseFloat(pfRaw) : Math.round(basicSalary * TAX_CONSTANTS.EPF_RATE);
+
+      const salaryInput = { basicSalary, hra, specialAllowance, employeePf };
+
+      let result;
+
+      if (regime === 'new') {
+        result = computeNewRegimeTax(salaryInput);
+        document.getElementById('breakdownTitle').textContent = 'Tax Breakdown — New Regime';
+      } else {
+        const sec80C = parseFloat(document.getElementById('sec80C').value) || 0;
+        const sec80D = parseFloat(document.getElementById('sec80D').value) || 0;
+        const rentPaid = parseFloat(document.getElementById('rentPaid').value) || 0;
+        const isMetroCity = document.getElementById('cityType').value === 'metro';
+        result = computeOldRegimeTax(salaryInput, { section80C: sec80C, section80D: sec80D, rentPaid, isMetroCity });
+        document.getElementById('breakdownTitle').textContent = 'Tax Breakdown — Old Regime';
+      }
+
+      // Summary cards
+      document.getElementById('res-taxable').textContent = fmt(result.taxableIncome);
+      document.getElementById('res-annual-tax').textContent = fmt(result.totalTax);
+      document.getElementById('res-monthly-tax').textContent = fmt(result.totalTax / 12);
+      document.getElementById('res-monthly-income').textContent = fmt(result.monthlyInHand);
+
+      // Breakdown table
+      const tbody = document.getElementById('breakdownBody');
+      tbody.innerHTML = '';
+      addRow(tbody, 'Gross Income', result.grossSalary);
+      addRow(tbody, 'Standard Deduction', -result.standardDeduction);
+
+      if (regime === 'old') {
+        const sec80C = parseFloat(document.getElementById('sec80C').value) || 0;
+        const sec80D = parseFloat(document.getElementById('sec80D').value) || 0;
+        if (sec80C > 0) addRow(tbody, 'Section 80C', -Math.min(sec80C, TAX_CONSTANTS.SECTION_80C_MAX));
+        if (sec80D > 0) addRow(tbody, 'Section 80D', -sec80D);
+        const hraEx = result.totalDeductions - result.standardDeduction - Math.min(sec80C, TAX_CONSTANTS.SECTION_80C_MAX) - sec80D;
+        if (hraEx > 0) addRow(tbody, 'HRA Exemption', -hraEx);
+      }
+
+      addRow(tbody, 'Taxable Income', result.taxableIncome, true);
+      addRow(tbody, 'Income Tax', result.incomeTax);
+      if (result.surcharge > 0) addRow(tbody, 'Surcharge', result.surcharge);
+      addRow(tbody, 'Health & Education Cess (4%)', result.cess);
+      addRow(tbody, 'Total Tax', result.totalTax, true);
+      addRow(tbody, 'Employee PF (Annual)', -result.epfDeduction);
+      addRow(tbody, 'Monthly Take-Home', result.monthlyInHand, true);
+
+      // Show results
+      document.getElementById('resultsSection').classList.add('visible');
+      document.getElementById('emptyState').style.display = 'none';
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Sticky Footer -->
+  <footer class="sticky-footer" style="height: 45x;">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-1">
+      <span>⚡ Estimates based on FY 2025-26 tax rules (Budget 2025). Consult a tax professional for exact figures.</span>
+      <span>Built with ❤️ · <a href="#">Indian Tax Calculator</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
