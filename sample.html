@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Tax Calculator - In-Hand Salary Calculator | Income Tax India FY 2025-26</title>
+  <meta name="description" content="Free Indian Tax Calculator to compute your in-hand salary under Old and New Tax Regimes for FY 2025-26. Compare income tax, deductions, HRA exemption, and take-home pay instantly.">
+  <meta name="keywords" content="Indian Tax Calculator, In-Hand Salary Calculator, Income Tax India, Tax Regime Comparison, FY 2024-25">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Indian Tax Calculator",
+    "description": "Calculate your in-hand salary and compare income tax under Old and New Tax Regimes for FY 2024-25.",
+    "url": "",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Indian Tax Calculator <span class="fy-badge">FY 2025-26</span></h1>
+    <p class="subtitle">Calculate your in-hand salary and compare Old vs New Tax Regimes</p>
+  </header>
+
+  <main id="calculator" role="main">
+    <!-- Salary Input Section -->
+    <section aria-labelledby="salary-heading">
+      <h2 id="salary-heading">Salary Details</h2>
+
+      <form id="tax-form" aria-label="Salary and deduction input form" novalidate>
+        <!-- CTC -->
+        <div class="form-group">
+          <label for="ctc">Gross Salary / CTC (₹/year)</label>
+          <input type="number" id="ctc" name="ctc" inputmode="decimal" min="0" step="1" placeholder="e.g. 3048551" aria-label="Annual Gross Salary or Cost to Company in rupees" aria-describedby="ctc-error ctc-hint">
+          <span class="field-hint" id="ctc-hint">Enter your Gross Salary (excluding Employer PF/Gratuity) or full CTC</span>
+          <span class="error-message" id="ctc-error" role="alert"></span>
+        </div>
+
+        <!-- Basic Salary -->
+        <div class="form-group">
+          <label for="basicSalary">Basic Salary (₹/year)</label>
+          <input type="number" id="basicSalary" name="basicSalary" inputmode="decimal" min="0" step="1" placeholder="Auto: 40% of Gross" aria-label="Annual basic salary in rupees" aria-describedby="basicSalary-error" readonly>
+          <span class="error-message" id="basicSalary-error" role="alert"></span>
+        </div>
+
+        <!-- HRA -->
+        <div class="form-group">
+          <label for="hra">HRA (₹/year)</label>
+          <input type="number" id="hra" name="hra" inputmode="decimal" min="0" step="1" placeholder="Auto: 50% of Basic" aria-label="Annual House Rent Allowance in rupees" aria-describedby="hra-error" readonly>
+          <span class="error-message" id="hra-error" role="alert"></span>
+        </div>
+
+        <!-- Special Allowance -->
+        <div class="form-group">
+          <label for="specialAllowance">Special Allowance (₹/year)</label>
+          <input type="number" id="specialAllowance" name="specialAllowance" inputmode="decimal" min="0" step="1" placeholder="Auto: remainder" aria-label="Annual special allowance in rupees" aria-describedby="specialAllowance-error">
+          <span class="error-message" id="specialAllowance-error" role="alert"></span>
+        </div>
+
+        <!-- Employee PF -->
+        <div class="form-group">
+          <label for="employeePf">Employee PF (₹/year)</label>
+          <input type="number" id="employeePf" name="employeePf" inputmode="decimal" min="0" step="1" placeholder="Auto: 12% of Basic" aria-label="Annual employee provident fund contribution in rupees" aria-describedby="employeePf-error">
+          <span class="error-message" id="employeePf-error" role="alert"></span>
+        </div>
+
+        <!-- Professional Tax -->
+        <div class="form-group">
+          <label for="professionalTax">Professional Tax (₹/year)</label>
+          <input type="number" id="professionalTax" name="professionalTax" inputmode="decimal" min="0" step="1" value="2500" aria-label="Annual professional tax in rupees" aria-describedby="professionalTax-error">
+          <span class="error-message" id="professionalTax-error" role="alert"></span>
+        </div>
+
+        <!-- Regime Toggle -->
+        <fieldset class="regime-toggle" aria-label="Tax regime selection">
+          <legend><h3 id="regime-heading">Tax Regime</h3></legend>
+          <div class="toggle-group" role="radiogroup" aria-labelledby="regime-heading">
+            <label class="toggle-option">
+              <input type="radio" name="regime" value="new" checked aria-label="New Tax Regime">
+              <span>New Regime</span>
+            </label>
+            <label class="toggle-option">
+              <input type="radio" name="regime" value="old" aria-label="Old Tax Regime">
+              <span>Old Regime</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Old Regime Deductions (shown when Old Regime is selected) -->
+        <fieldset id="old-regime-deductions" class="deductions-section" hidden aria-label="Old regime deduction fields">
+          <legend><h3 id="deductions-heading">Old Regime Deductions</h3></legend>
+
+          <!-- Section 80C -->
+          <div class="form-group">
+            <label for="section80C">Section 80C (₹/year, max ₹1,50,000)</label>
+            <input type="number" id="section80C" name="section80C" inputmode="decimal" min="0" max="150000" step="1" placeholder="e.g. 150000" aria-label="Section 80C deduction in rupees, maximum 1 lakh 50 thousand" aria-describedby="section80C-error">
+            <span class="error-message" id="section80C-error" role="alert"></span>
+          </div>
+
+          <!-- Section 80D -->
+          <div class="form-group">
+            <label for="section80D">Section 80D (₹/year)</label>
+            <input type="number" id="section80D" name="section80D" inputmode="decimal" min="0" step="1" placeholder="e.g. 25000" aria-label="Section 80D health insurance deduction in rupees" aria-describedby="section80D-error">
+            <span class="error-message" id="section80D-error" role="alert"></span>
+          </div>
+
+          <!-- Rent Paid -->
+          <div class="form-group">
+            <label for="rentPaid">Rent Paid (₹/year)</label>
+            <input type="number" id="rentPaid" name="rentPaid" inputmode="decimal" min="0" step="1" placeholder="e.g. 240000" aria-label="Annual rent paid in rupees" aria-describedby="rentPaid-error">
+            <span class="error-message" id="rentPaid-error" role="alert"></span>
+          </div>
+
+          <!-- City Type -->
+          <div class="form-group">
+            <label for="cityType">City Type</label>
+            <select id="cityType" name="cityType" aria-label="Select metro or non-metro city for HRA calculation">
+              <option value="metro">Metro City</option>
+              <option value="non-metro">Non-Metro City</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Validation Summary -->
+        <div id="validation-summary" class="validation-summary" role="alert" aria-live="polite" hidden>
+          <h3>Please fix the following errors:</h3>
+          <ul id="validation-errors"></ul>
+        </div>
+      </form>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Tax Calculation Results</h2>
+
+      <!-- Regime Comparison Panel -->
+      <div id="comparison-panel" class="comparison-panel" aria-labelledby="comparison-heading" role="region">
+        <h3 id="comparison-heading">Regime Comparison</h3>
+        <div class="comparison-grid">
+          <div class="comparison-card" id="new-regime-summary" aria-label="New regime tax summary">
+            <h4>New Regime</h4>
+            <p class="tax-total">Total Tax: <span id="new-regime-total-tax">₹0</span></p>
+            <p class="in-hand">Monthly In-Hand: <span id="new-regime-monthly">₹0</span></p>
+          </div>
+          <div class="comparison-card" id="old-regime-summary" aria-label="Old regime tax summary">
+            <h4>Old Regime</h4>
+            <p class="tax-total">Total Tax: <span id="old-regime-total-tax">₹0</span></p>
+            <p class="in-hand">Monthly In-Hand: <span id="old-regime-monthly">₹0</span></p>
+          </div>
+        </div>
+        <div id="recommendation" class="recommendation" aria-live="polite">
+          <p id="recommendation-text">Enter your salary details to see which regime saves you more.</p>
+          <p id="savings-text" class="savings" hidden>You save <span id="savings-amount">₹0</span> with the <span id="recommended-regime">—</span>.</p>
+        </div>
+      </div>
+
+      <!-- New Regime Breakdown -->
+      <div id="new-regime-breakdown" class="breakdown-panel" aria-labelledby="new-breakdown-heading" role="region">
+        <h3 id="new-breakdown-heading">New Regime Breakdown</h3>
+        <table class="breakdown-table" aria-label="New regime salary and tax breakdown">
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Annual (₹)</th>
+              <th scope="col">Monthly (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Gross Salary</td><td id="new-gross-annual">0</td><td id="new-gross-monthly">0</td></tr>
+            <tr><td>Standard Deduction</td><td id="new-std-deduction-annual">0</td><td id="new-std-deduction-monthly">0</td></tr>            <tr><td>Taxable Income</td><td id="new-taxable-annual">0</td><td id="new-taxable-monthly">0</td></tr>
+            <tr><td>Income Tax</td><td id="new-income-tax-annual">0</td><td id="new-income-tax-monthly">0</td></tr>
+            <tr><td>Surcharge</td><td id="new-surcharge-annual">0</td><td id="new-surcharge-monthly">0</td></tr>
+            <tr><td>Health &amp; Education Cess</td><td id="new-cess-annual">0</td><td id="new-cess-monthly">0</td></tr>
+            <tr class="total-row"><td>Total Tax</td><td id="new-total-tax-annual">0</td><td id="new-total-tax-monthly">0</td></tr>
+            <tr><td>Employee PF</td><td id="new-epf-annual">0</td><td id="new-epf-monthly">0</td></tr>
+            <tr><td>Professional Tax</td><td id="new-pt-annual">0</td><td id="new-pt-monthly">0</td></tr>
+            <tr class="in-hand-row"><td>In-Hand Salary</td><td id="new-in-hand-annual">0</td><td id="new-in-hand-monthly">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Old Regime Breakdown -->
+      <div id="old-regime-breakdown" class="breakdown-panel" aria-labelledby="old-breakdown-heading" role="region">
+        <h3 id="old-breakdown-heading">Old Regime Breakdown</h3>
+        <table class="breakdown-table" aria-label="Old regime salary and tax breakdown">
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Annual (₹)</th>
+              <th scope="col">Monthly (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Gross Salary</td><td id="old-gross-annual">0</td><td id="old-gross-monthly">0</td></tr>
+            <tr><td>Standard Deduction</td><td id="old-std-deduction-annual">0</td><td id="old-std-deduction-monthly">0</td></tr>
+            <tr><td>Section 80C</td><td id="old-80c-annual">0</td><td id="old-80c-monthly">0</td></tr>
+            <tr><td>Section 80D</td><td id="old-80d-annual">0</td><td id="old-80d-monthly">0</td></tr>
+            <tr><td>HRA Exemption</td><td id="old-hra-exemption-annual">0</td><td id="old-hra-exemption-monthly">0</td></tr>
+            <tr><td>Total Deductions</td><td id="old-total-deductions-annual">0</td><td id="old-total-deductions-monthly">0</td></tr>
+            <tr><td>Taxable Income</td><td id="old-taxable-annual">0</td><td id="old-taxable-monthly">0</td></tr>
+            <tr><td>Income Tax</td><td id="old-income-tax-annual">0</td><td id="old-income-tax-monthly">0</td></tr>
+            <tr><td>Surcharge</td><td id="old-surcharge-annual">0</td><td id="old-surcharge-monthly">0</td></tr>
+            <tr><td>Health &amp; Education Cess</td><td id="old-cess-annual">0</td><td id="old-cess-monthly">0</td></tr>
+            <tr class="total-row"><td>Total Tax</td><td id="old-total-tax-annual">0</td><td id="old-total-tax-monthly">0</td></tr>
+            <tr><td>Employee PF</td><td id="old-epf-annual">0</td><td id="old-epf-monthly">0</td></tr>
+            <tr><td>Professional Tax</td><td id="old-pt-annual">0</td><td id="old-pt-monthly">0</td></tr>
+            <tr class="in-hand-row"><td>In-Hand Salary</td><td id="old-in-hand-annual">0</td><td id="old-in-hand-monthly">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Disclaimer: This calculator provides estimates based on FY 2025-26 tax rules (Budget 2025). Consult a tax professional for exact figures.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
